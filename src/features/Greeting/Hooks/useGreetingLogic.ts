@@ -7,7 +7,7 @@ import { connectGreetingBridge, sessionKey, type Context } from '../bridge.ts'
 
 const copy = {
     en: {
-        app: 'Greeting',
+        app: 'Catalog Withdrawal Test',
         details: 'Details',
         overview: 'Overview',
         field: 'New greeting',
@@ -22,7 +22,7 @@ const copy = {
         detailsText: 'Your greeting is stored in this app installation.',
     },
     de: {
-        app: 'Gruß',
+        app: 'Katalog-Rückzugstest',
         details: 'Details',
         overview: 'Übersicht',
         field: 'Neuer Gruß',

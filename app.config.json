@@ -1,10 +1,10 @@
 {
     "formatVersion": 1,
-    "id": "rentnerproxy.greeting",
-    "version": "1.2.0",
+    "id": "rentnerproxy.catalog-withdrawal-test",
+    "version": "1.0.0",
     "display": {
-        "name": "Greeting",
-        "summary": "Save a greeting in this RentnerProxy installation.",
+        "name": "Catalog Withdrawal Test",
+        "summary": "A small greeting app for testing catalog withdrawal and restart.",
         "license": "MIT"
     },
     "requires": {
@@ -18,7 +18,7 @@
     "api": "api/openapi.json",
     "ui": { "entrypoint": "ui/index.html", "slots": ["navigation"] },
     "providers": [],
-    "capabilities": [{ "id": "proxy.hosts.read.v1", "scope": "proxyHosts" }],
+    "capabilities": [],
     "permissions": ["greeting-read", "greeting-write"],
     "data": {
         "targetVersion": 2,

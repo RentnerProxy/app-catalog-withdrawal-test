@@ -44,7 +44,9 @@ try {
             await page.goto(host.url.href, { timeout: 10_000 })
             const frame = page.frameLocator('#greeting-app')
             await expect(page.locator('#greeting-app')).toHaveAttribute('sandbox', 'allow-scripts')
-            await expect(frame.getByRole('heading', { name: 'Greeting' })).toBeVisible()
+            await expect(
+                frame.getByRole('heading', { name: 'Catalog Withdrawal Test' }),
+            ).toBeVisible()
             await expect(frame.getByRole('textbox', { name: 'New greeting' })).toHaveValue(
                 defaultGreeting,
             )
@@ -161,7 +163,7 @@ try {
             await expect(page.locator('body')).toHaveAttribute('data-generation', '4')
             // The reloaded frame renders English first, so wait for the retained German context.
             await expect(frame.locator('html')).toHaveAttribute('lang', 'de')
-            await expect(frame.getByRole('heading', { name: 'Gruß' })).toBeVisible()
+            await expect(frame.getByRole('heading', { name: 'Katalog-Rückzugstest' })).toBeVisible()
             await expect(frame.locator('html')).toHaveAttribute('data-theme', 'light')
             equal(external.length, 0, 'The packaged UI made an external request')
             equal(errors.length, 0, errors.join('\n'))
@@ -190,15 +192,6 @@ try {
             })
             const denied = await forward('save-greeting', ['greeting-read'], { greeting: 'Hi' })
             equal(denied.problem?.code, 'scopeDenied')
-            // A full page of host IDs plus the preview envelope can exceed 4 KiB.
-            const proxyHostIds = Array.from(
-                { length: 100 },
-                (_, index) => `0198d98a-0000-7000-8000-${String(index).padStart(12, '0')}`,
-            )
-            deepEqual(await forward('get-host-greetings', ['greeting-read'], { proxyHostIds }), {
-                ok: true,
-                payload: { cells: [] },
-            })
             // The starter backend applies operation validation to JSON above the old transport cap.
             const invalid = await forward('save-greeting', ['greeting-write'], {
                 greeting: 'a'.repeat(5_000),

@@ -1,4 +1,4 @@
-export const defaultGreeting = 'Hello from RentnerProxy!'
+export const defaultGreeting = 'Hello from the Marketplace test app!'
 export const maxGreetingLength = 120
 
 export function isRecord(value: unknown): value is Record<string, unknown> {

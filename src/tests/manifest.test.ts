@@ -38,14 +38,11 @@ test('The native presentation uses declared routes, dialogs, operations and limi
     }
 })
 
-test('The host table gets a greeting column and row action, and the page stays', () => {
+test('The test app exposes its own page with no platform capabilities', () => {
     const source = { repositoryId: '1', commit: '0'.repeat(40) }
     const extensions = checkUiExtensions({ ...app, target: 'linux-amd64', source }, openapi)
     expect(extensions?.extensions.map(({ target, id }) => `${target}:${id}`)).toEqual([
-        'app.page:greeting',
-        'proxyHosts.table.column:host-greeting',
-        'proxyHosts.table.rowAction:edit-host-greeting',
+        'app.page:marketplace-test',
     ])
-    // The column and its cells need the grant that lets the platform filter hosts.
-    expect(app.capabilities).toEqual([{ id: 'proxy.hosts.read.v1', scope: 'proxyHosts' }])
+    expect(app.capabilities).toEqual([])
 })
